@@ -301,28 +301,16 @@ config:
       editcontentmodel: true
       move: true
       translate: true
-    # LeastPrivilegeGroups moves what sysop holds to its groups
+    # LeastPrivilegeGroups would hand these to its abusefilter group, but only the team sees
+    # the IP addresses behind temporary accounts, and who looked
     sysop:
-      renameuser: true
-      interwiki: true
-      import: false
-      importupload: false
-      # Only the team sees the IP addresses behind temporary accounts, and who looked
       abusefilter-access-protected-vars: false
       abusefilter-protected-vars-log: false
-      abusefilter-modify: false
-      abusefilter-modify-restricted: false
-      abusefilter-privatedetails: false
-      abusefilter-revert: true
-      disableaccount: true
-      upwizcampaigns: false
-      mass-upload: false
-      # Left to widgeteditor
-      editwidgets: false
     oversight:
       deletelogentry: true
       deleterevision: true
     abusefilter:
+      abusefilter-revert: true
       abusefilter-bypass-blocked-external-domains: true
       abusefilter-modify-blocked-external-domains: true
       abusefilter-modify: true
@@ -331,6 +319,8 @@ config:
       abusefilter-modify-restricted: true
     autopatrolled:
       autopatrol: true
+    blocker:
+      disableaccount: true
     checkuser:
       abusefilter-privatedetails: true
     electionadmin:
@@ -358,6 +348,8 @@ config:
     interface-admin:
       gadgets-edit: true
       gadgets-definition-edit: true
+    interwiki-editor:
+      interwiki: true
     oauthadmin:
       mwoauthmanageconsumer: true
     # Commemorative
