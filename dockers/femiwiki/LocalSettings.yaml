@@ -301,8 +301,8 @@ config:
       editcontentmodel: true
       move: true
       translate: true
-    # LeastPrivilegeGroups would hand these to its abusefilter group, but only the team sees
-    # the IP addresses behind temporary accounts, and who looked
+    # LeastPrivilegeGroups would hand these to its abusefilter group, but only
+    # temporary-account-viewer sees the IP addresses behind temporary accounts, and who looked
     sysop:
       abusefilter-access-protected-vars: false
       abusefilter-protected-vars-log: false
@@ -327,21 +327,9 @@ config:
       securepoll-create-poll: true
       securepoll-edit-poll: true
       securepoll-view-voter-pii: true
-    # The list of all Femiwiki team members
+    # The list of all Femiwiki team members, holding a right everyone has so it stays listed
     femiwiki-team:
-      checkuser-temporary-account-no-preference: true
-      checkuser-temporary-account-log: true
-      abusefilter-access-protected-vars: true
-      abusefilter-protected-vars-log: true
-      editprotected: true
-      editsemiprotected: true
-      protect: true
-      review: true
-      validate: true
-      autoreview: true
-      autoreviewrestore: true
-      movestable: true
-      stablesettings: true
+      edit: true
     importer:
       import: true
       importupload: true
@@ -355,6 +343,13 @@ config:
     # Commemorative
     seeder:
       edit: true
+    reviewer:
+      validate: true
+      autoreviewrestore: true
+    temporary-account-viewer:
+      checkuser-temporary-account-log: true
+      abusefilter-access-protected-vars: true
+      abusefilter-protected-vars-log: true
     translationadmin:
       pagetranslation: true
       translate-manage: true
