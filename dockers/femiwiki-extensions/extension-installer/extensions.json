@@ -107,6 +107,10 @@
       "repository": "https://github.com/femiwiki/FemiwikiSkin",
       "commit": "7af7f312a2780e4498c7380337936c9cc68d3f43"
     },
+    "LeastPrivilegeGroups": {
+      "repository": "https://github.com/femiwiki/LeastPrivilegeGroups",
+      "commit": "d60128f641d7111cf64dcc6b9dd7d7111dce39c6"
+    },
     "PropertySuggesterLocalStats": {
       "repository": "https://github.com/femiwiki/PropertySuggesterLocalStats",
       "commit": "7d428cc413f4835c18d90724e72da5b0142e0ff4"
