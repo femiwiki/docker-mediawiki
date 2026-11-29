@@ -44,6 +44,7 @@ extensions:
   - JsonConfig
   - Josa
   - Kartographer
+  - LeastPrivilegeGroups
   - Linter
   - LoginNotify
   - Math
@@ -300,27 +301,16 @@ config:
       editcontentmodel: true
       move: true
       translate: true
+    # LeastPrivilegeGroups would hand these to its abusefilter group, but only the team sees
+    # the IP addresses behind temporary accounts, and who looked
     sysop:
-      renameuser: true
-      interwiki: true
-      import: false
-      importupload: false
-      # Only the team sees the IP addresses behind temporary accounts, and who looked
       abusefilter-access-protected-vars: false
       abusefilter-protected-vars-log: false
-      abusefilter-modify: false
-      abusefilter-modify-restricted: false
-      abusefilter-privatedetails: false
-      abusefilter-revert: true
-      disableaccount: true
-      upwizcampaigns: false
-      mass-upload: false
-      # Left to widgeteditor
-      editwidgets: false
     oversight:
       deletelogentry: true
       deleterevision: true
     abusefilter:
+      abusefilter-revert: true
       abusefilter-bypass-blocked-external-domains: true
       abusefilter-modify-blocked-external-domains: true
       abusefilter-modify: true
@@ -330,9 +320,7 @@ config:
     autopatrolled:
       autopatrol: true
     blocker:
-      block: true
-      blockemail: true
-      unblockself: true
+      disableaccount: true
     checkuser:
       abusefilter-privatedetails: true
     electionadmin:
@@ -360,10 +348,10 @@ config:
     interface-admin:
       gadgets-edit: true
       gadgets-definition-edit: true
+    interwiki-editor:
+      interwiki: true
     oauthadmin:
       mwoauthmanageconsumer: true
-    rollbacker:
-      rollback: true
     # Commemorative
     seeder:
       edit: true
