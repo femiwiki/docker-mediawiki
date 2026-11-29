@@ -306,6 +306,10 @@ config:
     sysop:
       abusefilter-access-protected-vars: false
       abusefilter-protected-vars-log: false
+    # Core gives these to suppress only, so LeastPrivilegeGroups has nothing to move
+    deleter:
+      deleterevision: true
+      deletelogentry: true
     abusefilter:
       abusefilter-revert: true
       abusefilter-bypass-blocked-external-domains: true
