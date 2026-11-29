@@ -44,6 +44,7 @@ extensions:
   - JsonConfig
   - Josa
   - Kartographer
+  - LeastPrivilegeGroups
   - Linter
   - LoginNotify
   - Math
@@ -300,6 +301,7 @@ config:
       editcontentmodel: true
       move: true
       translate: true
+    # LeastPrivilegeGroups moves what sysop holds to its groups
     sysop:
       renameuser: true
       interwiki: true
@@ -329,10 +331,6 @@ config:
       abusefilter-modify-restricted: true
     autopatrolled:
       autopatrol: true
-    blocker:
-      block: true
-      blockemail: true
-      unblockself: true
     checkuser:
       abusefilter-privatedetails: true
     electionadmin:
@@ -362,8 +360,6 @@ config:
       gadgets-definition-edit: true
     oauthadmin:
       mwoauthmanageconsumer: true
-    rollbacker:
-      rollback: true
     # Commemorative
     seeder:
       edit: true
