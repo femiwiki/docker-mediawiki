@@ -306,9 +306,6 @@ config:
     sysop:
       abusefilter-access-protected-vars: false
       abusefilter-protected-vars-log: false
-    oversight:
-      deletelogentry: true
-      deleterevision: true
     abusefilter:
       abusefilter-revert: true
       abusefilter-bypass-blocked-external-domains: true
