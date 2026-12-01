@@ -159,6 +159,10 @@ config:
     addurl: false
     badlogin: false
 
+  # How long Caddy keeps a logged-out page; edits purge it. 14 days, as Wikimedia
+  # (T124954), instead of the 5-hour default
+  CdnMaxAge: 1209600
+
   # Purge each edited page again 11 seconds later, as Wikimedia does, in case a
   # render begun before the edit was stored after the first purge (femiwiki/femiwiki#701)
   CdnReboundPurgeDelay: 11
