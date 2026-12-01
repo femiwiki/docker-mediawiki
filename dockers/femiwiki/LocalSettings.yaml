@@ -391,7 +391,6 @@ config:
   LanguageCode: ko
   Localtimezone: Asia/Seoul
   LoginLanguageSelector: true
-  MathUseInternalRestbasePath: false
 
   # The number of authors that credited below an article text.
   # https://github.com/femiwiki/FemiwikiSkin/issues/137
@@ -403,9 +402,6 @@ config:
   # Disable automatically showing mobile view, as FemiwikiSkin is little responsive and
   # MobileFrontend is not tested enough.
   MFAutodetectMobileView: false
-
-  # Enable mobile preferences in Special:Preferences
-  MFEnableMobilePreferences: true
 
   MFEnableWikidataDescriptions: {base: false, beta: false, amc: false}
 
