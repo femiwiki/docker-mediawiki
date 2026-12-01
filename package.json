@@ -12,7 +12,7 @@
 		"test": "node --test '.github/scripts/*.test.mts'"
 	},
 	"dependencies": {
-		"semver": "^7.8.5",
+		"semver": "^7.8.6",
 		"svgo": "^4.1.0"
 	},
 	"devDependencies": {
