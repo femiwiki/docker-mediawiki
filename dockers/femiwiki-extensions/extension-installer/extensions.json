@@ -1,6 +1,7 @@
 {
   "WMF-branch": "REL1_46",
   "WMF-branches": {
+    "AchievementBadges": "master",
     "FacetedCategory": "master",
     "PageViewInfoGA": "master",
     "Sanctions": "master",
@@ -8,7 +9,7 @@
   },
   "WMF-extensions": {
     "AbuseFilter": "a0f17079df9601c5ca0f7d549dad5425cccea308",
-    "AchievementBadges": "94484bcc7f77b24a5920c7c888365e98ab39a9c6",
+    "AchievementBadges": "136e04aa184619cdc2a00f1c300c7b9a4daa4256",
     "AdvancedSearch": "17448d3b3f9387a3a81d10b591c31956ca9cde45",
     "AntiSpoof": "f5c3c7a0aac86a265482878471b75ad5b6ad87a3",
     "BetaFeatures": "3745564b2377cca87a832361bb6e7e5e4352f417",
