@@ -147,9 +147,6 @@ config:
   # Tokyo buckets femiwiki/femiwiki#489 deletes. purgeParserCache.php needs SqlBagOStuff.
   CacheEpoch: '20260926190000'
 
-  # Defaults to $wgDBname. Pinned so a container on another schema keeps the cache keys of femiwiki.
-  CachePrefix: femiwiki
-
   # The captcha itself is chosen in LocalSettings.php, by whether the hCaptcha keys are set
   CaptchaTriggers:
     createaccount: true
@@ -460,9 +457,6 @@ config:
   # and OSM tiles count on the Referer (femiwiki/femiwiki#105)
   ReferrerPolicy: [strict-origin-when-cross-origin, origin]
 
-  # 1.46 loads site/v1 only in DevelopmentSettings.php. See SitemapApiConfig.
-  RestAPIAdditionalRouteFiles: [includes/Rest/site.v1.json]
-
   # Allow display titles not only to titles that normalize to the same canonical
   # DB key as the real page title.
   RestrictDisplayTitle: false
@@ -552,6 +546,11 @@ config:
     uwLanguages: {en: English, ko: 한국어}
   UseCdn: true
   UseImageMagick: true
+
+  # 1.47 renders pages with Parsoid by default, which does not support $wgAllowExternalImages
+  # yet. Stay on the legacy parser for the upgrade; moving to Parsoid is a change of its own.
+  UseParsoidParser: false
+
   VectorLanguageInHeader: {logged_in: true, logged_out: true}
   VectorResponsive: true
   VisualEditorEditCheck: true
