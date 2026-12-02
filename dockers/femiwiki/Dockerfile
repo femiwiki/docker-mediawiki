@@ -5,7 +5,6 @@
 FROM ghcr.io/femiwiki/caddy:2026-11-27T14-30-a0e0a0ad AS caddy
 
 # Only an amd64 image is published; its files are the same on every platform.
-# The stage name says so, which is how BuildKit accepts a fixed --platform.
 # hadolint ignore=DL3029
 FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:2026-12-02T11-52-d42623b0 AS extensions-amd64
 
