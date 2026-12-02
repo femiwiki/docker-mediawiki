@@ -11,8 +11,6 @@
 //   which catches on-wiki config such as Cite's tool definition, or
 // - orphan: is in neither, and is no key built at runtime.
 // TITLE adds a page the wiki no longer has, to check a move already made.
-//
-// stale-messages-weekly.mts runs this once a week and imports listPages.
 import { execFileSync } from "node:child_process";
 import {
 	existsSync,
@@ -155,7 +153,7 @@ export const report = (oldDir: string, newDir: string, pages: string[]) => {
 				? "unread"
 				: [before.keys, after.keys, before.read, after.read].every(
 							(s) => !s.has(k),
-					  ) && !RUNTIME.some((r) => r.test(k))
+						) && !RUNTIME.some((r) => r.test(k))
 					? "orphan"
 					: "";
 	const order = ["removed", "unread", "orphan"];

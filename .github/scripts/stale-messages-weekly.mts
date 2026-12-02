@@ -1,10 +1,5 @@
-// Once a week, lists the MediaWiki: pages on femiwiki.com that the newest
-// image no longer reads, against the image production runs. A run whose
-// images and page list are all the ones the last run compared stops early, so
-// an unchanged week leaves nothing new to read.
-//
-// The key of what was compared names an artifact, which outlives the 7 days
-// an Actions cache entry would.
+// Lists the MediaWiki: pages the newest image stops reading, unless the
+// images and pages are the ones the last run compared (named by an artifact)
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
