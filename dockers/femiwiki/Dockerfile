@@ -8,7 +8,7 @@ FROM ghcr.io/femiwiki/caddy:2026-11-27T14-30-a0e0a0ad AS caddy
 # hadolint ignore=DL3029
 FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:1.47-2026-12-01T18-13-c7738bff AS extensions
 
-FROM ghcr.io/femiwiki/mediawiki:1.47-2026-12-01T11-16-73deef97
+FROM ghcr.io/femiwiki/mediawiki:2026-12-02T11-10-f3ae9d8d
 
 # Set timezone
 ENV TZ=Asia/Seoul
