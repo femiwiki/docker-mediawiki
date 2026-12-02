@@ -24,7 +24,7 @@ import { join } from "node:path";
 
 // Keys that code builds from a name the wiki chooses
 const RUNTIME = [
-	/^(abusefilter-(warning|disallowed)|group|grouppage|right|action|tag|gadget|gadget-section|wikibase-sitelinks)-/,
+	/^(abusefilter-(warning|disallowed)|group|grouppage|right|action|tag|gadget|gadget-section|wikibase-sitelinks|wikibase-statementsection)-/,
 	/^gadgets\//,
 	/^visualeditor-cite-tool-name-/,
 	/^(common|print|mobile|minerva|vector|vector-2022|femiwiki|group-[^.]+)\.(css|js)$/,
