@@ -98,12 +98,20 @@ jobs:
         run: |
           URL="127.0.0.1:8080/api.php?action=visualeditor&format=json&page=arbitrary_page&paction=parse&wikitext=arbitrary"
           curl -sLfo /dev/null "$URL"
+      # Math 1.47 renders MathML itself and has no Special:MathStatus; a formula
+      # it can't render comes back as an error instead of <math>
       - name: Test Extension:Math
         timeout-minutes: 1
         run: |
-          URL="127.0.0.1:8080/w/Special:MathStatus"
-          until curl -sLfo /dev/null "$URL"; do
-            sleep 1; done
+          html="$(curl -sSf --get 127.0.0.1:8080/api.php \
+            --data-urlencode 'action=parse' --data-urlencode 'format=json' \
+            --data-urlencode 'formatversion=2' --data-urlencode 'contentmodel=wikitext' \
+            --data-urlencode 'prop=text' --data-urlencode 'text=<math>x^2</math>' | jq -r .parse.text)"
+          grep -q '<math' <<< "$html"
+          if grep -q 'class="error' <<< "$html"; then
+            echo "$html"
+            exit 1
+          fi
       - name: Check that every setting the settings files assign is declared
         run: |
           c="$(docker ps -qf name=mediawiki_fastcgi | head -1)"
@@ -179,7 +187,7 @@ jobs:
           curl -Lv "$URL" && echo "main success" || echo "main failure"
           URL="127.0.0.1:8080/api.php?action=visualeditor&format=json&page=arbitrary_page&paction=parse&wikitext=arbitrary"
           curl -Lv "$URL" && echo "VE success" || echo "VE failure"
-          URL="127.0.0.1:8080/w/Special:MathStatus"
+          URL="127.0.0.1:8080/api.php?action=parse&format=json&contentmodel=wikitext&prop=text&text=%3Cmath%3Ex%5E2%3C%2Fmath%3E"
           curl -Lv "$URL" && echo "Math success" || echo "Math failure"
       - name: backup of failure - docker status
         if: ${{ failure() }}
