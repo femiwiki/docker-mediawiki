@@ -39,8 +39,8 @@ COPY composer.local.json /srv/femiwiki.com
 # the same two options; see femiwiki/infra#1073
 RUN COMPOSER_HOME=/composer /usr/bin/composer update --no-dev --optimize-autoloader --classmap-authoritative --working-dir /srv/femiwiki.com
 
-# https://phabricator.wikimedia.org/T363063
-RUN COMPOSER_HOME=/composer /usr/bin/composer update --no-dev --optimize-autoloader --classmap-authoritative --working-dir /srv/femiwiki.com/extensions/TemplateStyles
+# Core ships the css-sanitizer TemplateStyles needs; its own newer copies override core's
+RUN rm -rf /srv/femiwiki.com/extensions/TemplateStyles/vendor
 
 # The extensions and skins that ship their own vendor directory register its
 # loader in front of every other one, so each class a request loads first went
