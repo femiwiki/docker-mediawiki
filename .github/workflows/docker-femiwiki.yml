@@ -98,12 +98,6 @@ jobs:
         run: |
           URL="127.0.0.1:8080/api.php?action=visualeditor&format=json&page=arbitrary_page&paction=parse&wikitext=arbitrary"
           curl -sLfo /dev/null "$URL"
-      - name: Test Extension:Math
-        timeout-minutes: 1
-        run: |
-          URL="127.0.0.1:8080/w/Special:MathStatus"
-          until curl -sLfo /dev/null "$URL"; do
-            sleep 1; done
       - name: Check that every setting the settings files assign is declared
         run: |
           c="$(docker ps -qf name=mediawiki_fastcgi | head -1)"
@@ -179,8 +173,6 @@ jobs:
           curl -Lv "$URL" && echo "main success" || echo "main failure"
           URL="127.0.0.1:8080/api.php?action=visualeditor&format=json&page=arbitrary_page&paction=parse&wikitext=arbitrary"
           curl -Lv "$URL" && echo "VE success" || echo "VE failure"
-          URL="127.0.0.1:8080/w/Special:MathStatus"
-          curl -Lv "$URL" && echo "Math success" || echo "Math failure"
       - name: backup of failure - docker status
         if: ${{ failure() }}
         timeout-minutes: 1

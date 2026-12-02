@@ -360,15 +360,6 @@ if ( getenv( 'FW_CSP_ENFORCE' ) === '1' ) {
 } else {
 	$wgCSPReportOnlyHeader = $fwCSPPolicy;
 }
-// 1.46 names a URL in report-to, so Chrome ignores report-uri and sends nothing.
-// Drop it until 1.47's Reporting-Endpoints header (Gerrit 308b2b7, T424058).
-$wgHooks['ContentSecurityPolicyDirectives'][] = static function ( array &$directives ) {
-	$directives = array_values( array_filter(
-		$directives,
-		static fn ( $directive ) => !str_starts_with( $directive, 'report-to ' )
-	) );
-};
-
 // Enable subpages in the main namespace
 // See https://github.com/femiwiki/docker-mediawiki/issues/267
 $wgNamespacesWithSubpages[NS_MAIN] = true;
@@ -651,8 +642,6 @@ if ( getenv( 'MEDIAWIKI_SERVER' ) ) {
 if ( getenv( 'MEDIAWIKI_DEBUG_MODE' ) ) {
 	// 디버그 툴 활성화
 	require_once "includes/DevelopmentSettings.php";
-	// It adds site.v1.json again, which REST refuses as a duplicate module
-	$wgRestAPIAdditionalRouteFiles = array_values( array_unique( $wgRestAPIAdditionalRouteFiles ) );
 	// 위키베이스 속성 초기화. Not in LocalSettings.dev.yaml, which would replace the whole array.
 	$wgWBRepoSettings['formatterUrlProperty'] = null;
 	// The plain values, after DevelopmentSettings.php so they override it
