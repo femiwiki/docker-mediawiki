@@ -105,7 +105,7 @@
     "Femiwiki": {
       "type": "skin",
       "repository": "https://github.com/femiwiki/FemiwikiSkin",
-      "commit": "00a7ce8aea1c4595b29fd6a463df8016ec2f4d64"
+      "commit": "6c1505d5c7f109d2c1036324e4210d938dfb5188"
     },
     "LeastPrivilegeGroups": {
       "repository": "https://github.com/femiwiki/LeastPrivilegeGroups",
