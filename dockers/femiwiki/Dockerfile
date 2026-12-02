@@ -6,7 +6,7 @@ FROM ghcr.io/femiwiki/caddy:2026-11-27T14-30-a0e0a0ad AS caddy
 
 # Only an amd64 image is published; its files are the same on every platform.
 # hadolint ignore=DL3029
-FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:2026-12-02T12-42-d61df16b AS extensions
+FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:2026-12-02T12-42-d61df16b AS extensions-amd64
 
 FROM ghcr.io/femiwiki/mediawiki:2026-12-02T11-10-f3ae9d8d
 
@@ -18,8 +18,8 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 RUN mv /mediawiki /srv/femiwiki.com/ &&\
     rm -rf /srv/femiwiki.com/extensions &&\
     rm -rf /srv/femiwiki.com/skins
-COPY --from=extensions /mediawiki/extensions /srv/femiwiki.com/extensions
-COPY --from=extensions /mediawiki/skins /srv/femiwiki.com/skins
+COPY --from=extensions-amd64 /mediawiki/extensions /srv/femiwiki.com/extensions
+COPY --from=extensions-amd64 /mediawiki/skins /srv/femiwiki.com/skins
 
 # Install Caddy
 COPY --from=caddy /usr/bin/caddy /usr/bin/caddy
