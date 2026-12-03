@@ -1,4 +1,4 @@
-FROM ghcr.io/femiwiki/php-fpm:2026-11-19T15-38-be0ca916
+FROM ghcr.io/femiwiki/php-fpm:2026-12-03T01-00-a1f71068
 ARG MEDIAWIKI_VERSION=1.47.0
 
 RUN mkdir /mediawiki/
