@@ -234,13 +234,19 @@ $wgMWLoggerDefaultSpi = [
 				'processors' => [ 'wiki', 'psr' ],
 				'handlers' => [ 'stream' ]
 			],
-			// Core's routine warnings on these two channels were most of the log
+			// Core's routine warnings on these channels were most of the log
 			// (femiwiki/femiwiki#721). Their errors still get through.
 			'LinkCache' => [
 				'processors' => [ 'wiki', 'psr' ],
 				'handlers' => [ 'stream-error' ]
 			],
 			'memcached' => [
+				'processors' => [ 'wiki', 'psr' ],
+				'handlers' => [ 'stream-error' ]
+			],
+			// 1.47 warns on every unbatched isAlwaysKnown call past the 50th in a
+			// request, about 770,000 lines a day
+			'LinkBatch' => [
 				'processors' => [ 'wiki', 'psr' ],
 				'handlers' => [ 'stream-error' ]
 			],
