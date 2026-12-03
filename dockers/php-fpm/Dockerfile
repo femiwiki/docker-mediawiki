@@ -33,9 +33,13 @@ ADD --checksum=sha256:2e91915fab54df71cc9598ebf608b2bdb54c6fe3c066ac61dff0bc44fc
     https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/packages/pretendard/dist/public/static/Pretendard-Bold.otf /usr/local/share/fonts/pretendard/
 ADD --checksum=sha256:d31ddd9f2bed32fd7e302a205cf2380ba0de6529152d239ef99cfb6f261bfc04 \
     https://raw.githubusercontent.com/orioncactus/pretendard/v1.3.9/LICENSE /usr/local/share/fonts/pretendard/OFL.txt
+# Layers keep whole-second mtimes but fontconfig checks nanoseconds too, so drop
+# them or www-data rescans the fonts on each run. See #2015.
 RUN apt-get install -y fonts-noto-cjk &&\
     rm /usr/share/fonts/opentype/noto/NotoSerifCJK-* &&\
     chmod 0644 /usr/local/share/fonts/pretendard/* &&\
+    find -L /usr/share/fonts /usr/local/share/fonts -type d \
+      -exec sh -c 'for d; do touch -m -d "@$(stat -L -c %Y "$d")" "$d"; done' sh {} + &&\
     fc-cache -f
 
 RUN sh -c 'cd /usr/bin; wget -O- https://getmic.ro | GETMICRO_REGISTER=y sh'
