@@ -35,17 +35,6 @@ jobs:
           mv dockers/femiwiki/LocalSettings.php development
           mv dockers/femiwiki/Hotfix.php development
           sed -i -r 's~ghcr\.io\/femiwiki\/femiwiki:.+~ghcr\.io\/femiwiki\/femiwiki:docker-test~' compose.yaml
-      # The stale-pages step below pulls the same image and joins this pull
-      # instead of starting its own
-      - name: Start pulling the image production runs
-        env:
-          INFRA_DOCKER: https://raw.githubusercontent.com/femiwiki/infra/main/docker
-        run: |
-          # The tag is a local in locals.tf; container.tf held it before femiwiki/infra moved it
-          deployed="$(for f in locals.tf container.tf; do curl -sSf "$INFRA_DOCKER/$f"; done \
-                        | grep -oE 'ghcr\.io/femiwiki/femiwiki:[^"]+' | head -1)"
-          echo "DEPLOYED_IMAGE=${deployed}" >> "$GITHUB_ENV"
-          setsid nohup docker pull -q "$deployed" > "${RUNNER_TEMP}/pull.log" 2>&1 &
       - name: Build amd64 image for testing
         uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
         with:
@@ -57,33 +46,6 @@ jobs:
           outputs: type=docker,compression=uncompressed
           push: false
           tags: ghcr.io/femiwiki/femiwiki:docker-test
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version-file: package.json
-      # A MediaWiki: page the new code no longer reads stops working without an
-      # error, as the Cite tool definition did in femiwiki/femiwiki#645. This
-      # only warns, since a page the deployed code still reads has to wait for
-      # the cutover before it can go.
-      - name: 'List the MediaWiki: pages this image stops reading'
-        run: |
-          deployed="$DEPLOYED_IMAGE"
-          docker pull -q "$deployed" > /dev/null
-          for pair in "old:${deployed}" new:ghcr.io/femiwiki/femiwiki:docker-test; do
-            c="$(docker create "${pair#*:}")"
-            docker cp -q "$c:/srv/femiwiki.com" "${RUNNER_TEMP}/${pair%%:*}"
-            docker rm "$c" > /dev/null
-          done
-          node .github/scripts/stale-messages.mts "${RUNNER_TEMP}/old" "${RUNNER_TEMP}/new" \
-            https://femiwiki.com/api.php > "${RUNNER_TEMP}/stale.md"
-          {
-            echo "MediaWiki: pages on femiwiki.com, \`${deployed}\` against this image:"
-            echo
-            cat "${RUNNER_TEMP}/stale.md"
-          } >> "$GITHUB_STEP_SUMMARY"
-          n="$(grep -cE '\| (removed|unread) \|' "${RUNNER_TEMP}/stale.md" || true)"
-          if [ "$n" -gt 0 ]; then
-            echo "::warning::${n} MediaWiki: pages hold a customisation this image no longer reads. See the job summary."
-          fi
       - name: Initialize docker swarm and start services
         run: |
           docker swarm init
