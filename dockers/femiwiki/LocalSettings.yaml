@@ -496,6 +496,11 @@ config:
 
   TemplateStylesAllowedUrls:
     font: ['<^https://fonts\.googleapis\.com/css(?:[?#]|$)>']
+
+  # Commons TIFF pages warn without this (T413870). Commons serves their previews as JPEG,
+  # and local TIFF uploads are not allowed, so only Commons files are affected.
+  TiffThumbnailType: [jpg, image/jpeg]
+
   TranslatePageTranslationULS: true
   TranslatePermissionUrl: Project:번역
   TwitterSiteHandle: '@femiwikidotcome'
