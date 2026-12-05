@@ -231,6 +231,9 @@ config:
 
   EmergencyContact: admin@femiwiki.com
   EnableCanonicalServerLink: true
+  # Special:Upload sends files over the PHP request limit in pieces, as UploadWizard
+  # and the VisualEditor upload dialog already do
+  EnableChunkedUploads: true
   EnableUploads: true
   EnableWatchlistLabels: true
   EnableWatchstarPopover: true
