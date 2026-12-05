@@ -164,6 +164,13 @@ config:
   # render begun before the edit was stored after the first purge (femiwiki/femiwiki#701)
   CdnReboundPurgeDelay: 11
 
+  # The form on Data: chart pages; each preview renders on the chart renderer
+  ChartWizardEnabled: true
+
+  # Shows the user info card's switch in preferences. CheckUser shows the card to named accounts only
+  CheckUserUserInfoCardFeatureVisible: true
+
+  CiteSubReferencing: true
   CitoidFullRestbaseURL: 'https://ko.wikipedia.org/api/rest_'
 
   # Flow and CollaborationKit are gone, but old revisions still carry their content models.
@@ -187,6 +194,8 @@ config:
     twocolconflict: '1'
     # No page has interlanguage links, so this saves ~24 KB per page (femiwiki/femiwiki#612)
     compact-language-links: false
+    # The user info card; Wikimedia turns it on only for its patrolling groups (T426021)
+    checkuser-userinfocard-enable: 1
     # Do not show page content below diffs
     diffonly: '1'
     # Show the stable revision of every page; FR_SHOW_STABLE_ALWAYS is 1
@@ -224,6 +233,7 @@ config:
   EnableCanonicalServerLink: true
   EnableUploads: true
   EnableWatchlistLabels: true
+  EnableWatchstarPopover: true
 
   # Open external links in new tab
   ExternalLinkTarget: _blank
@@ -426,6 +436,7 @@ config:
 
   MWOAuthSharedUserSource: local
   NativeImageLazyLoading: true
+  OATHPasswordlessLogin: true
   PageImagesLeadSectionOnly: false
   PageLanguageUseDB: true
   PageTranslationLanguageList: sidebar-always
