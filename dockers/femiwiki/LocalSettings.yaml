@@ -321,6 +321,8 @@ config:
     deleter:
       deleterevision: true
       deletelogentry: true
+      # Cleaning up other users' pages, which RestrictUserPageEditing keeps from everyone else
+      editalluserpages: true
     abusefilter:
       abusefilter-revert: true
       abusefilter-bypass-blocked-external-domains: true
@@ -352,6 +354,9 @@ config:
       interwiki: true
     oauthadmin:
       mwoauthmanageconsumer: true
+    # Special:RenameUser moves the user pages as the renamer
+    renamer:
+      editalluserpages: true
     # Commemorative
     seeder:
       edit: true
@@ -472,6 +477,9 @@ config:
   # Allow display titles not only to titles that normalize to the same canonical
   # DB key as the real page title.
   RestrictDisplayTitle: false
+
+  # Only the owner, renamer and deleter edit or move a user page and its subpages
+  RestrictUserPageEditing: true
 
   RightsPage: 페미위키:저작권
   RightsText: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 국제 라이선스
