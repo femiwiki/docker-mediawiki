@@ -1,7 +1,8 @@
 ---
 name: Semantic Pull Request
+# Outside the required gate: branch protection requires this check by its own name
 on:
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
+  pull_request:
     types:
       - opened
       - edited
@@ -21,8 +22,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Pull requests from forks get a read-only token, so they get no comment
       - uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
-        if: always() && (steps.lint_pr_title.outputs.error_message != null)
+        if: always() && steps.lint_pr_title.outputs.error_message != null && !github.event.pull_request.head.repo.fork
         with:
           header: pr-title-lint-error
           message: |
@@ -34,7 +36,7 @@ jobs:
             ${{ steps.lint_pr_title.outputs.error_message }}
             ```
 
-      - if: ${{ steps.lint_pr_title.outputs.error_message == null }}
+      - if: steps.lint_pr_title.outputs.error_message == null && !github.event.pull_request.head.repo.fork
         uses: marocchino/sticky-pull-request-comment@5770ad5eb8f42dd2c4f34da00c94c5381e49af88 # v3.0.5
         with:
           header: pr-title-lint-error
