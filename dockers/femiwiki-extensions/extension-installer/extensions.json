@@ -113,7 +113,7 @@
     },
     "PropertySuggesterLocalStats": {
       "repository": "https://github.com/femiwiki/PropertySuggesterLocalStats",
-      "commit": "7d428cc413f4835c18d90724e72da5b0142e0ff4"
+      "commit": "66166a515c37fae013b52c55ae872e6f68c2b40d"
     },
     "UnifiedExtensionForFemiwiki": {
       "repository": "https://github.com/femiwiki/UnifiedExtensionForFemiwiki",
