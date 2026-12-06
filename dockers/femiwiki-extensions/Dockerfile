@@ -1,7 +1,7 @@
 # 미디어위키 확장을 병렬로 미리 받아 두는 스테이지. composer 이미지에 설치기용
 # PHP, 의존성용 composer, 다운로드용 git과 curl이 있고, npm은 스킨이 쓰는
 # 패키지를 설치한다.
-FROM composer:2.10.3
+FROM composer:2.11.2
 
 RUN apk add --no-cache npm
 
