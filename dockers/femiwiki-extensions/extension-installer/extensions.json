@@ -96,7 +96,7 @@
   "in-house": {
     "DelayedJobQueue": {
       "repository": "https://github.com/femiwiki/DelayedJobQueue",
-      "commit": "f7167efe6d7ce3d10e452b9f480563defcf8ebbd"
+      "commit": "e948af5bca66624c816736a6af7c40c572f0f322"
     },
     "FediFeeds": {
       "repository": "https://github.com/femiwiki/FediFeeds",
@@ -105,7 +105,7 @@
     "Femiwiki": {
       "type": "skin",
       "repository": "https://github.com/femiwiki/FemiwikiSkin",
-      "commit": "610b040628dbd5b93e079ae5d9f336fb3040ff54"
+      "commit": "a5cc623bef4b81997134db95f7e61ad248bb62bd"
     },
     "LeastPrivilegeGroups": {
       "repository": "https://github.com/femiwiki/LeastPrivilegeGroups",
@@ -113,7 +113,7 @@
     },
     "PropertySuggesterLocalStats": {
       "repository": "https://github.com/femiwiki/PropertySuggesterLocalStats",
-      "commit": "7d428cc413f4835c18d90724e72da5b0142e0ff4"
+      "commit": "66166a515c37fae013b52c55ae872e6f68c2b40d"
     },
     "UnifiedExtensionForFemiwiki": {
       "repository": "https://github.com/femiwiki/UnifiedExtensionForFemiwiki",
