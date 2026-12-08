@@ -1,5 +1,5 @@
 FROM caddy:2-builder AS caddy
-ARG CADDY_MWCACHE_COMMIT=aa6187316cfa23922da650f742400b92a1aafb90
+ARG CADDY_MWCACHE_COMMIT=15ab368c176b173263190299d7248b353d8c7536
 ARG CADDY_CERTMAGIC_S3_COMMIT=8af482af5f392bcd01b5f3e72653dc24e0b96012
 ARG CADDY_RATELIMIT_COMMIT=5625512f24f6f59d6f64fb3aafe5eecff0b286db
 ARG CADDY_CLOUDFRONT_IP_COMMIT=784a775e472892e784dc7cc6ff4ae2799d8404d8
@@ -12,7 +12,7 @@ RUN git clone -q https://github.com/ss098/certmagic-s3 /src/certmagic-s3 &&\
     git -C /src/certmagic-s3 apply /tmp/certmagic-s3-list.patch &&\
     git -C /src/certmagic-s3 apply /tmp/certmagic-s3-credentials.patch
 
-RUN XCADDY_DEBUG=1 xcaddy build v2.11.7 \
+RUN XCADDY_DEBUG=1 xcaddy build v2.11.9 \
       --with github.com/caddy-dns/route53 \
       --with "github.com/femiwiki/caddy-mwcache@${CADDY_MWCACHE_COMMIT}" \
       --with "github.com/ss098/certmagic-s3=/src/certmagic-s3" \
