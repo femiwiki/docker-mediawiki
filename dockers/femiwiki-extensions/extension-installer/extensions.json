@@ -109,7 +109,7 @@
     },
     "LeastPrivilegeGroups": {
       "repository": "https://github.com/femiwiki/LeastPrivilegeGroups",
-      "commit": "1477b7d67a20b2615f4447620569d5eae0343845"
+      "commit": "787b9fac0ff7fd9d29061ba6b67d7284725cc64d"
     },
     "PropertySuggesterLocalStats": {
       "repository": "https://github.com/femiwiki/PropertySuggesterLocalStats",
