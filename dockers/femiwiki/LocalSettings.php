@@ -550,8 +550,6 @@ $wgExtensionFunctions[] = static function () {
 	$GLOBALS['wgUploadNavigationUrl'] = SpecialPage::getTitleFor( 'UploadWizard' )->getLocalURL();
 	return true;
 };
-$wgAddGroups['sysop']['upwizcampeditors'] = false;
-$wgRemoveGroups['sysop']['upwizcampeditors'] = false;
 
 // VisualEditor
 // Namespaces in which to enable VisualEditor
