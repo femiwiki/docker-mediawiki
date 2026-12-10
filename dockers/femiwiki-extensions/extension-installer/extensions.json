@@ -117,7 +117,7 @@
     },
     "UnifiedExtensionForFemiwiki": {
       "repository": "https://github.com/femiwiki/UnifiedExtensionForFemiwiki",
-      "commit": "8551223bd123cb417fe6784dd0db3b46f7e187f8"
+      "commit": "1df72738c4d174745b521352fe9248a416aff01c"
     }
   },
   "non-WMF": {
