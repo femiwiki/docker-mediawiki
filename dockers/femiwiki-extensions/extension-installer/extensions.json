@@ -127,7 +127,7 @@
     },
     "EmbedVideo": {
       "template": "https://github.com/StarCitizenWiki/mediawiki-extensions-EmbedVideo/archive/refs/tags/$1.tar.gz",
-      "version": "v4.2.0"
+      "version": "v4.3.0"
     }
   },
   "submodule-mirrors": {
