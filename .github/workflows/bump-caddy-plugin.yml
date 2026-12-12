@@ -2,7 +2,8 @@ name: Submit a PR for bumping a Caddy plugin
 
 on:
   repository_dispatch:
-    types: [bump-caddy-plugin]
+    types:
+      - bump-caddy-plugin
 
   workflow_dispatch:
     inputs:

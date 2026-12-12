@@ -91,7 +91,8 @@ jobs:
           retention-days: 1
 
   push-manifest:
-    needs: [build]
+    needs:
+      - build
     if: github.repository_owner == 'femiwiki' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/mw-'))
     runs-on: ubuntu-latest
     permissions:
@@ -134,7 +135,8 @@ jobs:
           docker buildx imagetools create "${args[@]}"
 
   bump-downstream:
-    needs: [push-manifest]
+    needs:
+      - push-manifest
     if: github.repository_owner == 'femiwiki' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:

@@ -2,7 +2,8 @@ name: Required
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
 
 # A new commit on a pull request cancels the run on its old commit; runs on
@@ -51,7 +52,12 @@ jobs:
   # The one check branch protection requires. What has to pass is the
   # workflows called above, so adding a check does not touch femiwiki/infra.
   required:
-    needs: [lint, images, long-comments, shared-lint, required-gate]
+    needs:
+      - lint
+      - images
+      - long-comments
+      - shared-lint
+      - required-gate
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5

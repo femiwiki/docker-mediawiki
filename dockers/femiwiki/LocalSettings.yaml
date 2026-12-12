@@ -133,9 +133,11 @@ config:
   AWSRepoHashLevels: 2
   BlacklistSettings:
     spam:
-      files: ['https://meta.wikimedia.org/w/index.php?title=Spam_blacklist&action=raw&sb_ver=1']
+      files:
+        - 'https://meta.wikimedia.org/w/index.php?title=Spam_blacklist&action=raw&sb_ver=1'
     email:
-      files: ['https://meta.wikimedia.org/w/index.php?title=Email_blacklist&action=raw&sb_ver=1']
+      files:
+        - 'https://meta.wikimedia.org/w/index.php?title=Email_blacklist&action=raw&sb_ver=1'
   BounceHandlerUnconfirmUsers: true
 
   # Wikimedia's, within the default $wgBounceRecordPeriod of 7 days
@@ -273,7 +275,9 @@ config:
       useACL: false
 
   # Added to core's list
-  FileExtensions: [pdf, svg]
+  FileExtensions:
+    - pdf
+    - svg
 
   # Use FlaggedRevs only as a protection-like mechanism
   FlaggedRevsProtection: true
@@ -386,7 +390,11 @@ config:
       pagelang: true
 
   # Added to core's list
-  HiddenPrefs: [gender, realname, upwiz_skiptutorial, usebetatoolbar]
+  HiddenPrefs:
+    - gender
+    - realname
+    - upwiz_skiptutorial
+    - usebetatoolbar
 
   ImageMagickConvertCommand: /usr/bin/convert
   JobRunRate: 0
@@ -433,7 +441,8 @@ config:
 
   KartographerSimpleStyleMarkers: false
   KartographerSrcsetScales: []
-  KartographerStyles: ['']
+  KartographerStyles:
+    - ''
   LanguageCode: ko
   Localtimezone: Asia/Seoul
   LoginLanguageSelector: true
@@ -499,12 +508,17 @@ config:
           suggestChangeOnLogin: true
   PasswordSender: admin@femiwiki.com
   PFEnableStringFunctions: true
-  PropertySuggesterClassifyingPropertyIds: [1, 36]
-  PropertySuggesterInitialSuggestions: [1]
+  PropertySuggesterClassifyingPropertyIds:
+    - 1
+    - 36
+  PropertySuggesterInitialSuggestions:
+    - 1
 
   # Browsers' own default, also for old ones. Never no-referrer: Caddy's login_walk
   # and OSM tiles count on the Referer (femiwiki/femiwiki#105)
-  ReferrerPolicy: [strict-origin-when-cross-origin, origin]
+  ReferrerPolicy:
+    - strict-origin-when-cross-origin
+    - origin
 
   # Allow display titles not only to titles that normalize to the same canonical
   # DB key as the real page title.
@@ -547,11 +561,14 @@ config:
   SVGNativeRendering: false
 
   TemplateStylesAllowedUrls:
-    font: ['<^https://fonts\.googleapis\.com/css(?:[?#]|$)>']
+    font:
+      - '<^https://fonts\.googleapis\.com/css(?:[?#]|$)>'
 
   # Commons TIFF pages warn without this (T413870). Commons serves their previews as JPEG,
   # and local TIFF uploads are not allowed, so only Commons files are affected.
-  TiffThumbnailType: [jpg, image/jpeg]
+  TiffThumbnailType:
+    - jpg
+    - image/jpeg
 
   TranslatePageTranslationULS: true
   TranslatePermissionUrl: Project:번역
@@ -578,7 +595,9 @@ config:
   UnifiedExtensionForFemiwikiPreAuth: true
 
   # Pages rankingbot saves the rankings to; users listed there earn the ranking badges
-  UnifiedExtensionForFemiwikiRankingPages: ['페미위키:활동적인 사용자/데이터', '페미위키:활동적인 사용자/바이트 데이터']
+  UnifiedExtensionForFemiwikiRankingPages:
+    - '페미위키:활동적인 사용자/데이터'
+    - '페미위키:활동적인 사용자/바이트 데이터'
 
   # Pages without a page image get a drawn card as og:image, in place of PageImages'
   # fallback image, which is left unset
@@ -593,12 +612,21 @@ config:
         licenseGroups:
           - head: mwe-upwiz-license-cc-head
             subhead: mwe-upwiz-license-cc-subhead
-            licenses: [cc-by-sa-4.0, cc-by-sa-3.0, cc-by-sa-2.5, cc-by-4.0, cc-by-3.0, cc-by-2.5, cc-zero]
+            licenses:
+              - cc-by-sa-4.0
+              - cc-by-sa-3.0
+              - cc-by-sa-2.5
+              - cc-by-4.0
+              - cc-by-3.0
+              - cc-by-2.5
+              - cc-zero
           - head: mwe-upwiz-license-custom-head
             special: custom
-            licenses: [custom]
+            licenses:
+              - custom
           - head: mwe-upwiz-license-none-head
-            licenses: [none]
+            licenses:
+              - none
     # Skip the tutorial
     tutorial:
       skip: true
