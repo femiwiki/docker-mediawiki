@@ -3,6 +3,8 @@ extends: default
 ignore: |
   /updatecli/wmf-heads.yaml
 rules:
+  braces:
+    forbid: non-empty
   comments:
     min-spaces-from-content: 1
   document-start: disable
