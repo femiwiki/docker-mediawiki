@@ -117,7 +117,8 @@ config:
   AutoConfirmAge: 3600
 
   # Logged-out edits save as temporary accounts; UnifiedExtensionForFemiwiki holds the daily limit
-  AutoCreateTempUser: {enabled: true}
+  AutoCreateTempUser:
+    enabled: true
 
   # The default is the global endpoint, which answers 307 for a young bucket
   # until its name propagates. The regional one answers straight away.
@@ -268,7 +269,8 @@ config:
   # Extension:AWS fills in the rest of this backend. No object ACLs: the uploads bucket
   # enforces bucket ownership, and its policy alone decides which paths are public.
   FileBackends:
-    s3: {useACL: false}
+    s3:
+      useACL: false
 
   # Added to core's list
   FileExtensions: [pdf, svg]
@@ -405,9 +407,24 @@ config:
     Map.JsonConfig: JsonConfig\JCMapDataContent
 
   JsonConfigs:
-    Chart.JsonConfig: {namespace: 486, nsName: Data, pattern: '/.\.chart$/', license: CC-BY-SA-4.0, isLocal: true}
-    Tabular.JsonConfig: {namespace: 486, nsName: Data, pattern: '/.\.tab$/', license: CC-BY-SA-4.0, isLocal: true}
-    Map.JsonConfig: {namespace: 486, nsName: Data, pattern: '/.\.map$/', license: CC-BY-SA-4.0, isLocal: true}
+    Chart.JsonConfig:
+      namespace: 486
+      nsName: Data
+      pattern: '/.\.chart$/'
+      license: CC-BY-SA-4.0
+      isLocal: true
+    Tabular.JsonConfig:
+      namespace: 486
+      nsName: Data
+      pattern: '/.\.tab$/'
+      license: CC-BY-SA-4.0
+      isLocal: true
+    Map.JsonConfig:
+      namespace: 486
+      nsName: Data
+      pattern: '/.\.map$/'
+      license: CC-BY-SA-4.0
+      isLocal: true
   KartographerDfltStyle: ''
 
   # Tiles from tile.openstreetmap.org since maps.wikimedia.org is closed to other wikis. That server
@@ -432,7 +449,10 @@ config:
   # MobileFrontend is not tested enough.
   MFAutodetectMobileView: false
 
-  MFEnableWikidataDescriptions: {base: false, beta: false, amc: false}
+  MFEnableWikidataDescriptions:
+    base: false
+    beta: false
+    amc: false
 
   # Enable the use Wikibase and associated features
   MFUseWikibase: true
@@ -474,7 +494,9 @@ config:
   PasswordPolicy:
     policies:
       default:
-        MinimalPasswordLength: {value: 8, suggestChangeOnLogin: true}
+        MinimalPasswordLength:
+          value: 8
+          suggestChangeOnLogin: true
   PasswordSender: admin@femiwiki.com
   PFEnableStringFunctions: true
   PropertySuggesterClassifyingPropertyIds: [1, 36]
@@ -508,7 +530,8 @@ config:
 
   # Served at /rest.php/site/v1/sitemap/0, as Wikimedia does (T400023). Like
   # Wikimedia, no $wgSitemapNamespaces: the noindex namespaces stay out.
-  SitemapApiConfig: {enabled: true}
+  SitemapApiConfig:
+    enabled: true
 
   Sitename: 페미위키
 
@@ -577,8 +600,11 @@ config:
           - head: mwe-upwiz-license-none-head
             licenses: [none]
     # Skip the tutorial
-    tutorial: {skip: true}
-    uwLanguages: {en: English, ko: 한국어}
+    tutorial:
+      skip: true
+    uwLanguages:
+      en: English
+      ko: 한국어
   UseCdn: true
   UseImageMagick: true
 
@@ -586,7 +612,9 @@ config:
   # yet. Stay on the legacy parser for the upgrade; moving to Parsoid is a change of its own.
   UseParsoidParser: false
 
-  VectorLanguageInHeader: {logged_in: true, logged_out: true}
+  VectorLanguageInHeader:
+    logged_in: true
+    logged_out: true
   VectorResponsive: true
   VisualEditorEditCheck: true
 
