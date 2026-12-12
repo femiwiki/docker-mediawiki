@@ -2,7 +2,8 @@ name: Submit a PR for bumping extension
 
 on:
   repository_dispatch:
-    types: [bump-extension]
+    types:
+      - bump-extension
 
   workflow_dispatch:
     inputs:

@@ -6,7 +6,8 @@ config:
   # AWS 플러그인 비활성화
   AWSBucketName: null
 
-  BounceHandlerInternalIPs: [0.0.0.0/0]
+  BounceHandlerInternalIPs:
+    - 0.0.0.0/0
 
   # DevelopmentSettings.php names a directory of its own
   CacheDirectory: /tmp/cache
