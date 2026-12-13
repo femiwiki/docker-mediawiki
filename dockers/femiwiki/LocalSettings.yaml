@@ -533,6 +533,13 @@ config:
   # Only the owner, renamer and deleter edit or move a user page and its subpages
   RestrictUserPageEditing: true
 
+  # Rights managers can grant any group, so their rights need 2FA. 'oath.has_2fa' is OATHAuth's
+  # APCOND_OATH_HAS2FA, defined only after this file is read
+  RestrictedGroups:
+    rights-manager:
+      memberConditions:
+        - oath.has_2fa
+
   RightsPage: 페미위키:저작권
   RightsText: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 국제 라이선스
   RightsUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko'
