@@ -96,7 +96,7 @@
   "in-house": {
     "DelayedJobQueue": {
       "repository": "https://github.com/femiwiki/DelayedJobQueue",
-      "commit": "e948af5bca66624c816736a6af7c40c572f0f322"
+      "commit": "aaf7664a7f66420076227dad8c8e4f758a36304b"
     },
     "FediFeeds": {
       "repository": "https://github.com/femiwiki/FediFeeds",
