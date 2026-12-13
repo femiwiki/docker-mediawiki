@@ -6,7 +6,7 @@ FROM ghcr.io/femiwiki/caddy:2026-12-12T14-42-b53f57d9 AS caddy
 
 # Only an amd64 image is published; its files are the same on every platform.
 # hadolint ignore=DL3029
-FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:2026-12-13T07-35-ad5122ff AS extensions-amd64
+FROM --platform=linux/amd64 ghcr.io/femiwiki/femiwiki-extensions:2026-12-13T10-50-fdadc587 AS extensions-amd64
 
 FROM ghcr.io/femiwiki/mediawiki:2026-12-06T01-14-ce487fa1
 
