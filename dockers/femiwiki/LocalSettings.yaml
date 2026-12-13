@@ -157,7 +157,9 @@ config:
     edit: true
     create: false
     addurl: false
-    badlogin: false
+    # After 3 failed logins from one IP in 5 minutes, as Wikimedia:
+    # https://github.com/wikimedia/operations-mediawiki-config/blob/6d2f15121aaf66330c3e2ef10b0ee14a679a8e37/wmf-config/CommonSettings.php#L2039-L2045
+    badlogin: true
 
   # How long Caddy keeps a logged-out page; edits purge it. 14 days, as Wikimedia
   # (T124954), instead of the 5-hour default
