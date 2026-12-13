@@ -447,6 +447,10 @@ config:
   Localtimezone: Asia/Seoul
   LoginLanguageSelector: true
 
+  # One failed-login notification per 3 attempts from a new IP, not one per attempt, as Wikimedia:
+  # https://github.com/wikimedia/operations-mediawiki-config/blob/6d2f15121aaf66330c3e2ef10b0ee14a679a8e37/wmf-config/CommonSettings.php#L3228
+  LoginNotifyAttemptsNewIP: 3
+
   # The number of authors that credited below an article text.
   # https://github.com/femiwiki/FemiwikiSkin/issues/137
   MaxCredits: 5
