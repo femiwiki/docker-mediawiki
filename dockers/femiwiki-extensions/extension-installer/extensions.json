@@ -100,7 +100,7 @@
     },
     "FediFeeds": {
       "repository": "https://github.com/femiwiki/FediFeeds",
-      "commit": "0a41108ed90b1c36e685de0bf338376d9b51d8d5"
+      "commit": "3af434f27dae00696c4761fe0d3de853716eab85"
     },
     "Femiwiki": {
       "type": "skin",
