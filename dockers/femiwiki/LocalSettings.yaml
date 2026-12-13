@@ -98,7 +98,6 @@ config:
   AchievementBadgesFacebookAppId: '1937597133150935'
   AchievementBadgesReplaceEchoThankYouEdit: true
   AchievementBadgesReplaceEchoWelcome: true
-  AllowExternalImages: true
 
   # UPO: also a user preference option (https://www.mediawiki.org/wiki/Help:User_preference_option)
   AllowHTMLEmail: true
@@ -649,8 +648,7 @@ config:
   UseCdn: true
   UseImageMagick: true
 
-  # 1.47 renders pages with Parsoid by default, which does not support $wgAllowExternalImages
-  # yet. Stay on the legacy parser for the upgrade; moving to Parsoid is a change of its own.
+  # 1.47 renders pages with Parsoid by default. Moving to it is a change of its own
   UseParsoidParser: false
 
   VectorLanguageInHeader:
