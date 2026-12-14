@@ -150,6 +150,11 @@ EXPOSE 80
 EXPOSE 443
 EXPOSE 9000
 
+# An empty file is an empty database. SQLite gives root's -wal and -shm files
+# this owner, and a named volume mounted here starts as a copy of it.
+RUN install -d -o www-data -g www-data /var/cache/femiwiki &&\
+    install -m 0644 -o www-data -g www-data /dev/null /var/cache/femiwiki/objectcache.sqlite
+
 COPY ["run", "jobrunner", "prerun", "postrun", "caddy-run", "/usr/local/bin/"]
 COPY cron/crontab /etc/femiwiki/crontab
 COPY start.sh caddy-warmup.php check-cached-twice.php warm-up.php preflight-pages.php create-session-schema.php google-subject-token.php chart-renderer-token.php aws-credentials.php /usr/local/lib/femiwiki/
