@@ -157,6 +157,7 @@ $fwCacheTypes = [
 	'memcached-pecl' => 'femiwiki-memcached-pecl',
 	'apcu' => CACHE_ACCEL,
 	'anything' => CACHE_ANYTHING,
+	'sqlite' => 'femiwiki-sqlite',
 ];
 // The same memcached through the C client. Each client reads the other's values
 // as something else (an array as 0, a compressed string as raw bytes), and old
@@ -169,6 +170,20 @@ $wgObjectCaches['femiwiki-memcached-pecl'] = [
 	// WANObjectCache sets are noreply, so with Nagle on the next command waits out
 	// memcached's delayed ACK: about 45 ms per set (#1807)
 	'allow_tcp_nagle_delay' => false,
+];
+// A cache too big for memcached's memory (femiwiki/infra#1647). The Dockerfile
+// says why the file ships empty and owned by www-data.
+$wgObjectCaches['femiwiki-sqlite'] = [
+	'class' => \MediaWiki\ObjectCache\SqlBagOStuff::class,
+	'servers' => [ [
+		'type' => 'sqlite',
+		'dbname' => 'objectcache',
+		'tablePrefix' => '',
+		'dbDirectory' => '/var/cache/femiwiki',
+		// A cache can lose its last writes in a power cut
+		'variables' => [ 'synchronous' => 'NORMAL' ],
+		'flags' => 0,
+	] ],
 ];
 // $default is not typed: CACHE_MEMCACHED is the string 'memcached-php' and
 // CACHE_DB is the integer 1, so these constants have no one type.
