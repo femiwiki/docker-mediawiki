@@ -80,37 +80,8 @@ if ( getenv( 'FW_PROFILER' ) === 'excimer' && PHP_SAPI !== 'cli' && extension_lo
 	$fwProfiler->start();
 }
 
-// The URL base path of the wiki; see https://www.mediawiki.org/wiki/Manual:Short_URL
-$wgScriptPath = '';
-$wgArticlePath = "/w/$1";
-
-// The protocol and server name to use in fully-qualified URLs
-$wgServer = 'https://femiwiki.com';
-$wgCanonicalServer = 'https://femiwiki.com';
 // Used to purge CDN cache (https://github.com/femiwiki/femiwiki/issues/239)
 $wgInternalServer = getenv( 'WG_INTERNAL_SERVER' );
-
-// Make the HTTP to HTTPS redirect be unconditional
-$wgForceHTTPS = true;
-
-// The URL path to the logo.
-$wgLogos = [
-	// '1x' is shown on top of the HTML emails MediaWiki sends, such as email confirmation.
-	// Mail clients such as Gmail don't show SVG, so this is a PNG on a colored background.
-	'1x' => "$wgResourceBasePath/fw-resources/favicons/favicon-192.png",
-	// 'icon' is used by modern Skin:Vector (maximally 50x50)
-	'icon' => "$wgResourceBasePath/fw-resources/symbol-transparent-white.svg",
-	// 'svg' and 'wordmark' are used by Skin:Femiwiki
-	'svg' => "$wgResourceBasePath/fw-resources/symbol-transparent-white.svg",
-	'wordmark' => [
-		'src' => "$wgResourceBasePath/fw-resources/logo-transparent-white.svg",
-		// The unit of below sizes is considered pixel by Skin:Vector
-		// Skin:Femiwiki uses only the ratio of them.
-		'width' => 142.93,
-		'height' => 44.61,
-	]
-];
-$wgAppleTouchIcon = "$wgResourceBasePath/fw-resources/favicons/favicon-180.png";
 
 $wgSMTP = [
 	'host' => 'email-smtp.us-east-1.amazonaws.com',
@@ -157,33 +128,8 @@ $fwCacheTypes = [
 	'memcached-pecl' => 'femiwiki-memcached-pecl',
 	'apcu' => CACHE_ACCEL,
 	'anything' => CACHE_ANYTHING,
+	// Defined in LocalSettings.yaml, as is memcached-pecl
 	'sqlite' => 'femiwiki-sqlite',
-];
-// The same memcached through the C client. Each client reads the other's values
-// as something else (an array as 0, a compressed string as raw bytes), and old
-// and new containers share memcached during a swap, so this one keeps its keys
-// under a prefix of their own, global keys included.
-$wgObjectCaches['femiwiki-memcached-pecl'] = [
-	'class' => \Wikimedia\ObjectCache\MemcachedPeclBagOStuff::class,
-	'loggroup' => 'memcached',
-	'routingPrefix' => 'pecl/',
-	// WANObjectCache sets are noreply, so with Nagle on the next command waits out
-	// memcached's delayed ACK: about 45 ms per set (#1807)
-	'allow_tcp_nagle_delay' => false,
-];
-// A cache too big for memcached's memory (femiwiki/infra#1647). The Dockerfile
-// says why the file ships empty and owned by www-data.
-$wgObjectCaches['femiwiki-sqlite'] = [
-	'class' => \MediaWiki\ObjectCache\SqlBagOStuff::class,
-	'servers' => [ [
-		'type' => 'sqlite',
-		'dbname' => 'objectcache',
-		'tablePrefix' => '',
-		'dbDirectory' => '/var/cache/femiwiki',
-		// A cache can lose its last writes in a power cut
-		'variables' => [ 'synchronous' => 'NORMAL' ],
-		'flags' => 0,
-	] ],
 ];
 // $default is not typed: CACHE_MEMCACHED is the string 'memcached-php' and
 // CACHE_DB is the integer 1, so these constants have no one type.
@@ -306,12 +252,7 @@ $wgLocalisationCacheConf['storeDirectory'] = '/srv/l10n';
 // so the build itself needs the automatic rebuild.
 $wgLocalisationCacheConf['manualRecache'] = getenv( 'FW_L10N_BUILD' ) === false;
 
-// The license icon. The license itself is in LocalSettings.yaml.
-$wgRightsIcon = "$wgResourceBasePath/resources/assets/licenses/cc-by-sa.png";
-
-// The default skin. The list stays here: LocalSettings.yaml would add it to core's
-// default list rather than replace it.
-$wgDefaultSkin = 'femiwiki';
+// Not in LocalSettings.yaml, which would add it to core's default list rather than replace it
 $wgSkinsPreferred = [ 'femiwiki', 'vector-2022', 'vector' ];
 
 // Enabled skins, here rather than in LocalSettings.yaml, which would queue them after its
@@ -350,15 +291,6 @@ foreach ( [
 	}
 }
 
-// BBS
-$wgExtraNamespaces[NS_BBS] = '게시판';
-$wgExtraNamespaces[NS_BBS_TALK] = '게시판토론';
-
-// Flow is gone: 주제: pages are redirects now. The flow-board content handler is in
-// LocalSettings.yaml.
-$wgExtraNamespaces[NS_TOPIC] = '주제';
-$wgNamespaceAliases['Topic'] = NS_TOPIC;
-
 // One temporary account a day per IP. Not in LocalSettings.yaml, which would add this to
 // core's default list rather than replace it.
 $wgTempAccountCreationThrottle = [ [ 'count' => 1, 'seconds' => 86400 ] ];
@@ -381,22 +313,6 @@ if ( getenv( 'FW_CSP_ENFORCE' ) === '1' ) {
 } else {
 	$wgCSPReportOnlyHeader = $fwCSPPolicy;
 }
-// Enable subpages in the main namespace
-// See https://github.com/femiwiki/docker-mediawiki/issues/267
-$wgNamespacesWithSubpages[NS_MAIN] = true;
-
-// Prevent Search for some namespaces
-$wgNamespaceRobotPolicies = [
-	NS_USER => 'noindex,nofollow',
-	NS_USER_TALK => 'noindex,nofollow',
-	// Stale copies of the wikitext talk pages
-	NS_TOPIC => 'noindex,nofollow',
-];
-
-// Provide Namespace Aliases
-$wgNamespaceAliases['도'] = NS_HELP;
-$wgNamespaceAliases['페'] = NS_PROJECT;
-
 // Parsoid Setting. Not in LocalSettings.yaml, which would merge this into the defaults rather
 // than replace them.
 $wgParsoidSettings = [
@@ -487,64 +403,9 @@ $wgRCFeeds['discord'] = [
 	],
 ];
 
-// FlaggedRevs
-$wgFlaggedRevsNamespaces = [
-	NS_MAIN,
-	NS_PROJECT,
-	NS_TEMPLATE,
-	// Module
-	828,
-];
-
 // Graph
 // https://lists.wikimedia.org/hyperkitty/list/wikitech-l@lists.wikimedia.org/thread/EWL4AGBEZEDMNNFTM4FRD4MHOU3CVESO/
 // wfLoadExtension( 'Graph' );
-
-// MobileFrontend
-// Disable CollapsibleSections in anywhere.
-$wgMFNamespacesWithoutCollapsibleSections = [
-	NS_MAIN,
-	NS_TALK,
-	NS_USER,
-	NS_USER_TALK,
-	NS_PROJECT,
-	NS_PROJECT_TALK,
-	NS_FILE,
-	NS_FILE_TALK,
-	NS_MEDIAWIKI,
-	NS_MEDIAWIKI_TALK,
-	NS_TEMPLATE,
-	NS_TEMPLATE_TALK,
-	NS_HELP,
-	NS_HELP_TALK,
-	NS_CATEGORY,
-	NS_CATEGORY_TALK,
-	// Don't collapse various forms
-	NS_SPECIAL,
-	// Just don't
-	NS_MEDIA,
-];
-// Disable mobile transformations to page content.
-$wgMFMobileFormatterOptions = [
-	'excludeNamespaces' => [
-		NS_MAIN,
-		NS_TALK,
-		NS_USER,
-		NS_USER_TALK,
-		NS_PROJECT,
-		NS_PROJECT_TALK,
-		NS_FILE,
-		NS_FILE_TALK,
-		NS_MEDIAWIKI,
-		NS_MEDIAWIKI_TALK,
-		NS_TEMPLATE,
-		NS_TEMPLATE_TALK,
-		NS_HELP,
-		NS_HELP_TALK,
-		NS_CATEGORY,
-		NS_CATEGORY_TALK,
-	],
-];
 
 // OAuth
 $wgOAuth2PublicKey = getenv( 'WG_O_AUTH_2_PUBLIC_KEY' ) ?: <<<EOK
@@ -565,32 +426,6 @@ $wgExtensionFunctions[] = static function () {
 	$GLOBALS['wgUploadNavigationUrl'] = SpecialPage::getTitleFor( 'UploadWizard' )->getLocalURL();
 	return true;
 };
-
-// VisualEditor
-// Namespaces in which to enable VisualEditor
-$wgVisualEditorAvailableNamespaces = [
-	NS_SPECIAL => true,
-	NS_MAIN => true,
-	NS_TALK => true,
-	NS_USER => true,
-	NS_USER_TALK => true,
-	NS_PROJECT => true,
-	NS_PROJECT_TALK => true,
-	NS_FILE => true,
-	NS_FILE_TALK => true,
-	NS_MEDIAWIKI => true,
-	NS_MEDIAWIKI_TALK => true,
-	NS_TEMPLATE => true,
-	NS_TEMPLATE_TALK => true,
-	NS_HELP => true,
-	NS_HELP_TALK => true,
-	NS_CATEGORY => true,
-	NS_CATEGORY_TALK => true,
-	'_merge_strategy' => 'array_plus',
-];
-
-// Widgets
-$wgNamespaceContentModels[274] = CONTENT_MODEL_TEXT;
 
 // WikiBase - repo
 wfLoadExtension( 'WikibaseRepository', "$IP/extensions/Wikibase/extension-repo.json" );

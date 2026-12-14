@@ -49,6 +49,14 @@ class CheckConfigKeys extends Maintenance {
 		if ( str_ends_with( $file, '.yaml' ) ) {
 			// SettingsBuilder sets each key of these sections as $wg<key>
 			$settings = ( new YamlFormat() )->decode( $source );
+			// Each value in constants stands in for the PHP constant of its name
+			foreach ( $settings['constants'] ?? [] as $name => $value ) {
+				$actual = defined( $name ) ? var_export( constant( $name ), true ) : 'undefined';
+				if ( $actual !== var_export( $value, true ) ) {
+					$wrong = var_export( $value, true );
+					$this->fatalError( "constants.$name is $wrong, but $actual in PHP" );
+				}
+			}
 			$assigned = array_map(
 				static fn ( $key ) => "wg$key",
 				array_keys( ( $settings['config'] ?? [] ) + ( $settings['config-overrides'] ?? [] ) )

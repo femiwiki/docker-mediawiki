@@ -1,6 +1,34 @@
 # Plain values, loaded before the extension settings in LocalSettings.php (#1271).
 # Format: https://www.mediawiki.org/wiki/Manual:YAML_settings_file_format
 
+# PHP constants the settings below name as aliases, as YAML cannot name them.
+# CheckConfigKeys.php fails CI when a value here differs from the constant.
+constants:
+  NS_MEDIA: &NS_MEDIA -2
+  NS_SPECIAL: &NS_SPECIAL -1
+  NS_MAIN: &NS_MAIN 0
+  NS_TALK: &NS_TALK 1
+  NS_USER: &NS_USER 2
+  NS_USER_TALK: &NS_USER_TALK 3
+  NS_PROJECT: &NS_PROJECT 4
+  NS_PROJECT_TALK: &NS_PROJECT_TALK 5
+  NS_FILE: &NS_FILE 6
+  NS_FILE_TALK: &NS_FILE_TALK 7
+  NS_MEDIAWIKI: &NS_MEDIAWIKI 8
+  NS_MEDIAWIKI_TALK: &NS_MEDIAWIKI_TALK 9
+  NS_TEMPLATE: &NS_TEMPLATE 10
+  NS_TEMPLATE_TALK: &NS_TEMPLATE_TALK 11
+  NS_HELP: &NS_HELP 12
+  NS_HELP_TALK: &NS_HELP_TALK 13
+  NS_CATEGORY: &NS_CATEGORY 14
+  NS_CATEGORY_TALK: &NS_CATEGORY_TALK 15
+  NS_WIDGET: &NS_WIDGET 274
+  NS_MODULE: &NS_MODULE 828
+  NS_TOPIC: &NS_TOPIC 2600
+  NS_BBS: &NS_BBS 3906
+  NS_BBS_TALK: &NS_BBS_TALK 3907
+  CONTENT_MODEL_TEXT: &CONTENT_MODEL_TEXT text
+
 # In the order LocalSettings.php loaded them. Wikibase and the extensions after it stay there.
 extensions:
   - AbuseFilter
@@ -108,7 +136,11 @@ config:
   # Needed to make UploadWizard work in IE, see https://phabricator.wikimedia.org/T41877
   ApiFrameOptions: SAMEORIGIN
 
+  AppleTouchIcon: /fw-resources/favicons/favicon-180.png
   ArticleCountMethod: any
+
+  # Short URLs; see https://www.mediawiki.org/wiki/Manual:Short_URL
+  ArticlePath: /w/$1
 
   # Changing this will log out all existing sessions.
   AuthenticationTokenVersion: '1'
@@ -149,6 +181,7 @@ config:
   # Tokyo buckets femiwiki/femiwiki#489 deletes. purgeParserCache.php needs SqlBagOStuff.
   CacheEpoch: '20260926190000'
 
+  CanonicalServer: https://femiwiki.com
   # The captcha itself is chosen in LocalSettings.php, by whether the hCaptcha keys are set
   CaptchaTriggers:
     createaccount: true
@@ -193,6 +226,7 @@ config:
   DBTableOptions: 'ENGINE=InnoDB, DEFAULT CHARSET=binary'
 
   DBtype: mysql
+  DefaultSkin: femiwiki
   DefaultUserOptions:
     # Enable twocolconflict to opt-out
     twocolconflict: '1'
@@ -247,6 +281,12 @@ config:
   # Open external links in new tab
   ExternalLinkTarget: _blank
 
+  ExtraNamespaces:
+    *NS_BBS: 게시판
+    *NS_BBS_TALK: 게시판토론
+    # Flow is gone: 주제: pages are redirects now
+    *NS_TOPIC: 주제
+
   # infra's Caddyfile routes /actors/* on this host to the REST route
   FediFeedsActorBase: 'https://fedi.femiwiki.com/actors/'
 
@@ -280,8 +320,17 @@ config:
     - pdf
     - svg
 
+  FlaggedRevsNamespaces:
+    - *NS_MAIN
+    - *NS_PROJECT
+    - *NS_TEMPLATE
+    - *NS_MODULE
+
   # Use FlaggedRevs only as a protection-like mechanism
   FlaggedRevsProtection: true
+
+  # The HTTP to HTTPS redirect is unconditional
+  ForceHTTPS: true
 
   GadgetsRepo: json+definition
 
@@ -452,6 +501,18 @@ config:
   # https://github.com/wikimedia/operations-mediawiki-config/blob/6d2f15121aaf66330c3e2ef10b0ee14a679a8e37/wmf-config/CommonSettings.php#L3228
   LoginNotifyAttemptsNewIP: 3
 
+  Logos:
+    # On top of HTML emails; a PNG, as mail clients such as Gmail don't show SVG
+    1x: /fw-resources/favicons/favicon-192.png
+    # Modern Vector, at most 50x50
+    icon: /fw-resources/symbol-transparent-white.svg
+    # svg and wordmark are FemiwikiSkin's, which uses only the ratio of the sizes
+    svg: /fw-resources/symbol-transparent-white.svg
+    wordmark:
+      src: /fw-resources/logo-transparent-white.svg
+      width: 142.93
+      height: 44.61
+
   # The number of authors that credited below an article text.
   # https://github.com/femiwiki/FemiwikiSkin/issues/137
   MaxCredits: 5
@@ -467,6 +528,48 @@ config:
     base: false
     beta: false
     amc: false
+
+  # No mobile transformations of page content
+  MFMobileFormatterOptions:
+    excludeNamespaces:
+      - *NS_MAIN
+      - *NS_TALK
+      - *NS_USER
+      - *NS_USER_TALK
+      - *NS_PROJECT
+      - *NS_PROJECT_TALK
+      - *NS_FILE
+      - *NS_FILE_TALK
+      - *NS_MEDIAWIKI
+      - *NS_MEDIAWIKI_TALK
+      - *NS_TEMPLATE
+      - *NS_TEMPLATE_TALK
+      - *NS_HELP
+      - *NS_HELP_TALK
+      - *NS_CATEGORY
+      - *NS_CATEGORY_TALK
+
+  # No collapsible sections anywhere
+  MFNamespacesWithoutCollapsibleSections:
+    - *NS_MAIN
+    - *NS_TALK
+    - *NS_USER
+    - *NS_USER_TALK
+    - *NS_PROJECT
+    - *NS_PROJECT_TALK
+    - *NS_FILE
+    - *NS_FILE_TALK
+    - *NS_MEDIAWIKI
+    - *NS_MEDIAWIKI_TALK
+    - *NS_TEMPLATE
+    - *NS_TEMPLATE_TALK
+    - *NS_HELP
+    - *NS_HELP_TALK
+    - *NS_CATEGORY
+    - *NS_CATEGORY_TALK
+    # Forms
+    - *NS_SPECIAL
+    - *NS_MEDIA
 
   # Enable the use Wikibase and associated features
   MFUseWikibase: true
@@ -484,8 +587,51 @@ config:
   MWOAuthSharedUserIDs: true
 
   MWOAuthSharedUserSource: local
+
+  NamespaceAliases:
+    Topic: *NS_TOPIC
+    도: *NS_HELP
+    페: *NS_PROJECT
+
+  # Widgets
+  NamespaceContentModels:
+    *NS_WIDGET: *CONTENT_MODEL_TEXT
+
+  # Kept out of search engines; 주제 holds stale copies of the wikitext talk pages
+  NamespaceRobotPolicies:
+    *NS_USER: noindex,nofollow
+    *NS_USER_TALK: noindex,nofollow
+    *NS_TOPIC: noindex,nofollow
+
+  # Subpages in the main namespace too; docker-mediawiki#267
+  NamespacesWithSubpages:
+    *NS_MAIN: true
+
   NativeImageLazyLoading: true
   OATHPasswordlessLogin: true
+
+  ObjectCaches:
+    # memcached through the C client, under its own key prefix: each client
+    # misreads the other's values, and generations share memcached in a swap
+    femiwiki-memcached-pecl:
+      class: Wikimedia\ObjectCache\MemcachedPeclBagOStuff
+      loggroup: memcached
+      routingPrefix: pecl/
+      # Nagle makes each noreply set wait out memcached's delayed ACK (#1807)
+      allow_tcp_nagle_delay: false
+    # femiwiki/infra#1647. The Dockerfile says why the file ships empty.
+    femiwiki-sqlite:
+      class: MediaWiki\ObjectCache\SqlBagOStuff
+      servers:
+        - type: sqlite
+          dbname: objectcache
+          tablePrefix: ''
+          dbDirectory: /var/cache/femiwiki
+          # A cache can lose its last writes in a power cut
+          variables:
+            synchronous: NORMAL
+          flags: 0
+
   PageImagesLeadSectionOnly: false
   PageLanguageUseDB: true
   PageTranslationLanguageList: sidebar-always
@@ -539,6 +685,7 @@ config:
       memberConditions:
         - oath.has_2fa
 
+  RightsIcon: /resources/assets/licenses/cc-by-sa.png
   RightsPage: 페미위키:저작권
   RightsText: 크리에이티브 커먼즈 저작자표시-동일조건변경허락 4.0 국제 라이선스
   RightsUrl: 'https://creativecommons.org/licenses/by-sa/4.0/deed.ko'
@@ -554,6 +701,8 @@ config:
       cpuLimit: 3
       memoryLimit: 52428800
 
+  ScriptPath: ''
+  Server: https://femiwiki.com
   # Served at /rest.php/site/v1/sitemap/0, as Wikimedia does (T400023). Like
   # Wikimedia, no $wgSitemapNamespaces: the noindex namespaces stay out.
   SitemapApiConfig:
@@ -655,6 +804,27 @@ config:
     logged_in: true
     logged_out: true
   VectorResponsive: true
+
+  VisualEditorAvailableNamespaces:
+    *NS_SPECIAL: true
+    *NS_MAIN: true
+    *NS_TALK: true
+    *NS_USER: true
+    *NS_USER_TALK: true
+    *NS_PROJECT: true
+    *NS_PROJECT_TALK: true
+    *NS_FILE: true
+    *NS_FILE_TALK: true
+    *NS_MEDIAWIKI: true
+    *NS_MEDIAWIKI_TALK: true
+    *NS_TEMPLATE: true
+    *NS_TEMPLATE_TALK: true
+    *NS_HELP: true
+    *NS_HELP_TALK: true
+    *NS_CATEGORY: true
+    *NS_CATEGORY_TALK: true
+    _merge_strategy: array_plus
+
   VisualEditorEditCheck: true
 
   # Enable the section editing
