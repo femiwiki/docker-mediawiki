@@ -35,17 +35,17 @@ jobs:
       PAT_APPLICATION_PRIVATE_KEY: ${{ secrets.PAT_APPLICATION_PRIVATE_KEY }}
 
   long-comments:
-    uses: femiwiki/.github/.github/workflows/long-comments.yml@6b1e4f55ff30a82ee548bf8f68458dd3c0f4ee9e
+    uses: femiwiki/.github/.github/workflows/long-comments.yml@270adecbcf5c3d35d0a9f72630e3d5c6e1aa59f0
     permissions:
       contents: read
 
   shared-lint:
-    uses: femiwiki/.github/.github/workflows/shared-lint.yml@6b1e4f55ff30a82ee548bf8f68458dd3c0f4ee9e
+    uses: femiwiki/.github/.github/workflows/shared-lint.yml@270adecbcf5c3d35d0a9f72630e3d5c6e1aa59f0
     permissions:
       contents: read
 
   required-gate:
-    uses: femiwiki/.github/.github/workflows/required-gate.yml@6b1e4f55ff30a82ee548bf8f68458dd3c0f4ee9e
+    uses: femiwiki/.github/.github/workflows/required-gate.yml@270adecbcf5c3d35d0a9f72630e3d5c6e1aa59f0
     permissions:
       contents: read
 
