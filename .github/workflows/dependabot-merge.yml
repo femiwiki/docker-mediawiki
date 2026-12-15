@@ -1,0 +1,30 @@
+---
+name: Dependabot merge
+
+# Runs after Required, not on the pull request: Dependabot's own runs get no
+# secrets, and this one reads the pull request without checking out its code.
+on:  # zizmor: ignore[dangerous-triggers]
+  workflow_run:
+    workflows:
+      - Required
+    types:
+      - completed
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    # Nothing here caches; the callee gets no write to it either
+    cache-mode: read
+    uses: femiwiki/.github/.github/workflows/dependabot-auto-merge.yml@3bce13841c35d225519a3f1acb5ee7cabd78cf0c
+    permissions:
+      contents: read
+      pull-requests: read
+    with:
+      client-id: ${{ vars.PAT_APPLICATION_CLIENT_ID }}
+    secrets:
+      private-key: ${{ secrets.PAT_APPLICATION_PRIVATE_KEY }}
