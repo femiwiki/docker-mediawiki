@@ -447,6 +447,9 @@ config:
     - usebetatoolbar
 
   ImageMagickConvertCommand: /usr/bin/convert
+  # run copies LocalSettings.php at start, so its mtime voided every cached page on each deploy. Raise CacheEpoch
+  # instead, as WMF: https://github.com/wikimedia/operations-mediawiki-config/blob/2c059330c302faba811dc86a7e9383fc9c8e12d2/wmf-config/CommonSettings.php#L1822
+  InvalidateCacheOnLocalSettingsChange: false
   JobRunRate: 0
 
   # DelayedJobQueue: the database queue, plus delayed jobs, which $wgCdnReboundPurgeDelay needs
