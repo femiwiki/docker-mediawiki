@@ -1,7 +1,8 @@
 name: Submit PRs for MediaWiki security fixes
 
 # Bug fixes wait for the monthly bumps; only releases and commits marked
-# SECURITY open a pull request here
+# SECURITY, and releases that move a bundled library past a published advisory,
+# open a pull request here
 on:
   schedule:
     # 09:02 KST, after US-daytime releases; dispatch by hand when one is out
@@ -47,7 +48,8 @@ jobs:
               return res;
             };
             const dir = `https://releases.wikimedia.org/mediawiki/${major}/`;
-            const listing = await (await get(dir)).text();
+            // The CDN keeps the plain listing for up to a day, missing new releases
+            const listing = await (await get(`${dir}?${Date.now()}`)).text();
             const versions = [...listing.matchAll(/mediawiki-core-(\d+\.\d+\.\d+)\.tar\.gz"/g)].map((m) => m[1]);
             const latest = semver.rsort(versions)[0];
             if (!semver.gt(latest, cur)) {
@@ -56,13 +58,16 @@ jobs:
             }
 
             // Tags and the branch's notes land after the tarball, so read the notes from it
-            const tarball = `${process.env.RUNNER_TEMP}/mediawiki.tar.gz`;
-            fs.writeFileSync(tarball, Buffer.from(await (await get(`${dir}mediawiki-core-${latest}.tar.gz`)).arrayBuffer()));
-            const { stdout: notes } = await exec.getExecOutput(
-              'tar',
-              ['-xzOf', tarball, '--wildcards', `*/RELEASE-NOTES-${major}`],
-              { silent: true },
-            );
+            const extract = async (version) => {
+              const target = `${process.env.RUNNER_TEMP}/mediawiki-${version}`;
+              const tarball = `${target}.tar.gz`;
+              fs.writeFileSync(tarball, Buffer.from(await (await get(`${dir}mediawiki-core-${version}.tar.gz`)).arrayBuffer()));
+              fs.mkdirSync(target);
+              await exec.exec('tar', ['-xzf', tarball, '-C', target, '--strip-components=1']);
+              return target;
+            };
+            const latestDir = await extract(latest);
+            const notes = fs.readFileSync(`${latestDir}/RELEASE-NOTES-${major}`, 'utf8');
             // The newest section keeps its pre-release heading at times
             // (1.46.3 shipped under "== MediaWiki 1.46.2 =="), so always take it
             const sections = notes.split(/\n(?=== MediaWiki \S+ ==\n)/).slice(1);
@@ -74,8 +79,25 @@ jobs:
               .join('\n')
               .replace(/\n  /g, ' ')
               .split('\n')
-              .filter((line) => /^\* \(.*\) SECURITY:/.test(line));
-            if (security.length === 0) {
+              .filter((line) => /^\* \(.*\) SECURITY:/.test(line))
+              .map((line) => line.replace(/^\* /, '- '));
+
+            // The notes list library upgrades without saying which fix a vulnerability
+            // (1.47.2 for guzzle), so compare the advisories open on both releases
+            const audit = async (target) => {
+              // It exits with 1 when it finds any; a failed audit prints no JSON and throws
+              const { stdout } = await exec.getExecOutput(
+                'composer',
+                ['audit', `--working-dir=${target}`, '--format=json', '--no-plugins', '--no-interaction'],
+                { silent: true, ignoreReturnCode: true },
+              );
+              return Object.values(JSON.parse(stdout).advisories).flatMap((found) => Object.values(found));
+            };
+            const open = new Set((await audit(latestDir)).map((a) => a.advisoryId));
+            const vendor = (await audit(await extract(cur)))
+              .filter((a) => !open.has(a.advisoryId))
+              .map((a) => `- ${a.packageName}: [${a.title}](${a.link}) (${a.severity ?? 'unrated'})`);
+            if (security.length + vendor.length === 0) {
               core.info(`${latest} has no security fixes since ${cur}`);
               return;
             }
@@ -85,7 +107,8 @@ jobs:
             const body = [
               `Security fixes in [${latest}](${dir}) since ${cur}:`,
               '',
-              ...security.map((line) => line.replace(/^\* /, '- ')),
+              ...security,
+              ...vendor,
               '',
               `Opened by [run ${context.runId}](${run}).`,
               '',
