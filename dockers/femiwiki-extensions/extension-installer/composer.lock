@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "symfony/process",
-            "version": "v8.2.0",
+            "version": "v8.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/process.git",
-                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9"
+                "reference": "c21d3df8c98c303cfe0dc215979fd79a5ebda99d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/process/zipball/2c176461fd9614ffa1bb292ca7c95205d0e928c9",
-                "reference": "2c176461fd9614ffa1bb292ca7c95205d0e928c9",
+                "url": "https://api.github.com/repos/symfony/process/zipball/c21d3df8c98c303cfe0dc215979fd79a5ebda99d",
+                "reference": "c21d3df8c98c303cfe0dc215979fd79a5ebda99d",
                 "shasum": ""
             },
             "require": {
@@ -56,7 +56,7 @@
             "description": "Executes commands in sub-processes",
             "homepage": "https://symfony.com",
             "support": {
-                "source": "https://github.com/symfony/process/tree/v8.2.0"
+                "source": "https://github.com/symfony/process/tree/v8.2.2"
             },
             "funding": [
                 {
@@ -76,7 +76,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-23T09:50:06+00:00"
+            "time": "2026-12-15T16:58:10+00:00"
         }
     ],
     "packages-dev": [
