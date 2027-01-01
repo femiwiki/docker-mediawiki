@@ -19,6 +19,6 @@
 		"@actions/core": "3.0.1",
 		"@actions/github": "9.1.1",
 		"@types/node": "24.19.5",
-		"typescript": "7.0.2"
+		"typescript": "7.1.2"
 	}
 }
